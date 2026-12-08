@@ -39,7 +39,7 @@ class WebOS {
         $p = $this->domainPath.'/domainConfig/index.tpl';
         $html = file_get_contents($p);
         if ($html === false) {
-            throw new \RuntimeException('\NicerApp\WebOS::getSite('.json_encode($cmd).') : Cannot read "'.$p.'".');
+            throw new \RuntimeException('\NicerApp\WebOS->getSite('.json_encode($cmd).') : Cannot read "'.$p.'".');
         }
         return $html;    }
 }
