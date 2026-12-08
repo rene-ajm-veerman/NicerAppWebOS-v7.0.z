@@ -4,8 +4,7 @@ declare(strict_types=1);
 namespace NicerApp;
 
 class errorHandler {
-    public function __construct (array $initCmd) : array {
-        return ['ok'=>true];
+    public function __construct (array $initCmd) {
     }
 
     public function handle ($errno, $errstr, $errfile, $errline) {

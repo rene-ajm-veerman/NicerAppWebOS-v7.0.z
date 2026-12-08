@@ -4,7 +4,7 @@ require_once (__DIR__.'/businessLogic/class.NicerAppWebOS.php');
 require_once (__DIR__.'/businessLogic/databases/multiBase-3.y.z/boot.php');
 require_once (__DIR__.'/businessLogic/functions.php');
 
-use NicerApp\WebOS;
+use NicerApp;
 
 $na = new WebOS([]);
 global $na;
