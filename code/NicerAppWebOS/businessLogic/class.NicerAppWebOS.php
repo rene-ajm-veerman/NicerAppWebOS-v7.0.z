@@ -24,12 +24,12 @@ class WebOS {
         $this->err = $err;
 
         set_error_handler([$this->err, 'handle']);
-        set_exception_handler(function (Throwable $e) use ($err) {
+        set_exception_handler(function (\Throwable $e) use ($err) {
             $err->handle(E_ERROR, get_class($e).': '.$e->getMessage(), $e->getFile(), $e->getLine());
         });
         register_shutdown_function(function () use ($err) {
             $x = error_get_last();
-            if ($x && in_array($x['type'], [E_ERROR, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+            if ($x && in_array($x['type'], [E_PARSE, E_ERROR, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
                 $err->handle($x['type'], $x['message'], $x['file'], $x['line']);
             }
         });
@@ -37,7 +37,9 @@ class WebOS {
 
     public function getSite(array $cmd) : string {
         $html = file_get_contents($this->domainPath.'/domainConfig/index.tpl');
-        return $html;
-    }
+        if ($html === false) {
+            throw new \RuntimeException('Cannot read index.tpl for '.$this->domainConfigFolder);
+        }
+        return $html;    }
 }
 ?>
