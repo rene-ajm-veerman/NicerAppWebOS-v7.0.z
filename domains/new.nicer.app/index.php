@@ -3,5 +3,5 @@ declare(strict_types=1);
 require_once (__DIR__.'/code/NicerAppWebOS/boot.php');
 
 global $na;
-echo $na->getSite();
+echo $na->getSite ([]);
 ?>
