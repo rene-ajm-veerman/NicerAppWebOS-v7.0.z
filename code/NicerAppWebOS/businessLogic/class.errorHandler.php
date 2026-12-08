@@ -9,7 +9,7 @@ class errorHandler {
 
     public function handle ($errno, $errstr, $errfile, $errline) {
         global $na;
-        if ($na->visitorIsOnServerLAN) {
+        if ($na->visitorIsOnServerLAN ?? true) {
             $dbg = [
                 'errno' => $errno,
                 'errstr' => $errstr,
