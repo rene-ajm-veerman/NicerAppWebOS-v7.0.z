@@ -36,9 +36,10 @@ class WebOS {
     }
 
     public function getSite(array $cmd) : string {
-        $html = file_get_contents($this->domainPath.'/domainConfig/index.tpl');
+        $p = $this->domainPath.'/domainConfig/index.tpl';
+        $html = file_get_contents($p);
         if ($html === false) {
-            throw new \RuntimeException('Cannot read index.tpl for '.$this->domainConfigFolder);
+            throw new \RuntimeException('\NicerApp\WebOS::getSite('.json_encode($cmd).') : Cannot read "'.$p.'".');
         }
         return $html;    }
 }
