@@ -9,4 +9,5 @@ use NicerApp\WebOS;
 
 $na = new WebOS([]);
 global $na;
+$na->init([]);
 ?>
